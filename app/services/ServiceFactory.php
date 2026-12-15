@@ -58,4 +58,9 @@ final class ServiceFactory
     {
         return new SignatureDependencyService(self::apiService());
     }
+
+    public static function attendanceService(): AttendanceService
+    {
+        return new AttendanceService(self::apiService());
+    }
 }

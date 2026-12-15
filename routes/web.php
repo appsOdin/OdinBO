@@ -10,6 +10,7 @@ use App\Controllers\SignatureDependencyController;
 use App\Controllers\TraceController;
 use App\Controllers\UserController;
 use App\Controllers\VacationRequestController;
+use App\Controllers\AttendanceReportController;
 use App\Middleware\AuthMiddleware;
 
 return [
@@ -66,6 +67,9 @@ return [
 
     ['method' => 'GET', 'path' => '/reportes/vacaciones', 'handler' => [VacationRequestController::class, 'vacationReport'], 'middleware' => [AuthMiddleware::class]],
     ['method' => 'POST', 'path' => '/reportes/vacaciones/list', 'handler' => [VacationRequestController::class, 'vacationReportList'], 'middleware' => [AuthMiddleware::class]],
+    ['method' => 'GET', 'path' => '/reportes/registro-horas', 'handler' => [AttendanceReportController::class, 'index'], 'middleware' => [AuthMiddleware::class]],
+    ['method' => 'GET', 'path' => '/reportes/registro-horas/employers', 'handler' => [AttendanceReportController::class, 'employers'], 'middleware' => [AuthMiddleware::class]],
+    ['method' => 'POST', 'path' => '/reportes/registro-horas/search', 'handler' => [AttendanceReportController::class, 'search'], 'middleware' => [AuthMiddleware::class]],
 
     ['method' => 'GET',  'path' => '/admin/traces',      'handler' => [TraceController::class, 'index'], 'middleware' => [AuthMiddleware::class]],
     ['method' => 'POST', 'path' => '/admin/traces/list', 'handler' => [TraceController::class, 'list'],  'middleware' => [AuthMiddleware::class]],

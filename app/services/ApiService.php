@@ -84,6 +84,7 @@ final class ApiService
         $token = $this->sessionManager->getToken();
         if ($token !== null) {
             $headers[] = 'Authorization: Bearer ' . $token;
+            $headers[] = 'jwt: ' . $token;
         }
 
         $multipartData = $fields;
@@ -181,6 +182,7 @@ final class ApiService
         $token = $this->sessionManager->getToken();
         if ($token !== null) {
             $headers[] = 'Authorization: Bearer ' . $token;
+            $headers[] = 'jwt: ' . $token;
         }
 
         curl_setopt_array($ch, [
@@ -271,6 +273,7 @@ final class ApiService
         $token = $this->sessionManager->getToken();
         if ($token !== null) {
             $headers[] = 'Authorization: Bearer ' . $token;
+            $headers[] = 'jwt: ' . $token;
         }
 
         curl_setopt_array($ch, [

@@ -2,6 +2,46 @@
 use App\Services\ServiceFactory;
 
 $menu = ServiceFactory::sessionManager()->getMenu();
+
+foreach ($menu as &$menuItem) {
+    $itemType = strtoupper((string) ($menuItem['key_module_type'] ?? ''));
+    $children = is_array($menuItem['children'] ?? null) ? $menuItem['children'] : [];
+    if ($itemType !== 'GROUP' || $children === []) {
+        continue;
+    }
+
+    $vacationIndex = null;
+    foreach ($children as $childIndex => $child) {
+        $childPath = ltrim((string) ($child['path'] ?? ''), '/');
+        if ($childPath === 'reportes/vacaciones') {
+            $vacationIndex = (int) $childIndex;
+            break;
+        }
+    }
+
+    if ($vacationIndex === null) {
+        continue;
+    }
+
+    $hasAttendance = false;
+    foreach ($children as $child) {
+        if (ltrim((string) ($child['path'] ?? ''), '/') === 'reportes/registro-horas') {
+            $hasAttendance = true;
+            break;
+        }
+    }
+
+    if (!$hasAttendance) {
+        array_splice($children, $vacationIndex + 1, 0, [[
+            'key_module_type' => 'ITEM',
+            'screen_name' => 'Registro de horas',
+            'module_name' => 'Registro de horas',
+            'path' => '/reportes/registro-horas',
+        ]]);
+        $menuItem['children'] = $children;
+    }
+}
+unset($menuItem);
 $currentUri = $_SERVER['REQUEST_URI'] ?? '';
 
 // Collect all explicit menu paths to avoid false-positive parent matches
