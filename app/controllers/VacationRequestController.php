@@ -1018,19 +1018,36 @@ final class VacationRequestController extends Controller
             exit;
         }
 
-        $contentType = strtolower(trim((string) ($result['content_type'] ?? '')));
+        $contentType = strtolower(trim(explode(';', (string) ($result['content_type'] ?? ''), 2)[0]));
         $allowedTypes = ['application/pdf', 'application/octet-stream', 'image/jpeg', 'image/png'];
         if (!in_array($contentType, $allowedTypes, true)) {
             $contentType = 'application/octet-stream';
         }
 
-        // Build a safe filename from content-disposition or fallback
         $rawDisposition = (string) ($result['content_disposition'] ?? '');
-        $filename = 'archivo.pdf';
-        if (preg_match('/filename=["\']?([^"\'\s;]+)["\']?/i', $rawDisposition, $matches)) {
-            $filename = basename(preg_replace('/[^\w\s.\-]/', '', $matches[1]) ?? 'archivo.pdf');
-            if ($filename === '') {
-                $filename = 'archivo.pdf';
+        $filename = 'archivo';
+        if (preg_match("/(?:^|;)\\s*filename\\*\\s*=\\s*UTF-8''([^;\\s]+)/i", $rawDisposition, $matches)) {
+            $filename = rawurldecode($matches[1]);
+        } elseif (preg_match('/(?:^|;)\s*filename\s*=\s*(?:"([^"]*)"|([^;\s]+))/i', $rawDisposition, $matches)) {
+            $filename = $matches[1] !== '' ? $matches[1] : ($matches[2] ?? '');
+        }
+        $filename = trim(basename(preg_replace('/[^\w\s.\-]/', '', $filename) ?? ''), ". \t\n\r\0\x0B");
+        if ($filename === '') {
+            $filename = 'archivo';
+        }
+
+        if (pathinfo($filename, PATHINFO_EXTENSION) === '') {
+            $fileType = $contentType;
+            if ($fileType === 'application/octet-stream') {
+                $fileType = (new \finfo(FILEINFO_MIME_TYPE))->buffer($result['body']);
+            }
+            $extensions = [
+                'application/pdf' => 'pdf',
+                'image/jpeg' => 'jpg',
+                'image/png' => 'png',
+            ];
+            if (isset($extensions[$fileType])) {
+                $filename .= '.' . $extensions[$fileType];
             }
         }
 

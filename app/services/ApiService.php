@@ -108,7 +108,7 @@ final class ApiService
         $responseBody = curl_exec($ch);
         $httpCode = (int) curl_getinfo($ch, CURLINFO_HTTP_CODE);
         $error = curl_error($ch);
-        curl_close($ch);
+        unset($ch);
 
         if ($responseBody === false || $error !== '') {
             Logger::error('HTTP cURL multipart error', [
@@ -197,7 +197,7 @@ final class ApiService
         $httpCode = (int) curl_getinfo($ch, CURLINFO_HTTP_CODE);
         $headerSize = (int) curl_getinfo($ch, CURLINFO_HEADER_SIZE);
         $error = curl_error($ch);
-        curl_close($ch);
+        unset($ch);
 
         if ($rawResponse === false || $error !== '') {
             Logger::error('HTTP cURL getFile error', ['url' => $url, 'error' => $error]);
@@ -290,7 +290,7 @@ final class ApiService
         $responseBody = curl_exec($ch);
         $httpCode = (int) curl_getinfo($ch, CURLINFO_HTTP_CODE);
         $error = curl_error($ch);
-        curl_close($ch);
+        unset($ch);
 
         if ($responseBody === false || $error !== '') {
             Logger::error('HTTP cURL error', [
