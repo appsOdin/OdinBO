@@ -36,7 +36,7 @@ final class UserService
      */
     public function updateUser(array $payload): array
     {
-        return $this->apiService->put('/api/User/UpdateUser', $payload);
+        return $this->apiService->post('/api/User/UpdateUser', $payload);
     }
 
     /**

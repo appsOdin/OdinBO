@@ -44,6 +44,6 @@ final class SignatureDependencyService
      */
     public function update(array $payload): array
     {
-        return $this->apiService->put('/api/Signature_Dependency/UpdateSignatureDependency', $payload);
+        return $this->apiService->post('/api/Signature_Dependency/UpdateSignatureDependency', $payload);
     }
 }

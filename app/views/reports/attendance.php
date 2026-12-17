@@ -56,6 +56,7 @@ $csrfToken = $csrfToken ?? get_csrf_token();
 
 <script>
 (() => {
+    document.body.classList.add('attendance-report-page');
     const form = document.getElementById('attendanceSearchForm');
     const employerSelect = document.getElementById('attendanceEmployer');
     const startDateInput = document.getElementById('attendanceStartDate');
@@ -167,7 +168,7 @@ $csrfToken = $csrfToken ?? get_csrf_token();
         }
     };
 
-    const renderResults = (records) => {
+    const renderResults = (records, filters) => {
         if (!Array.isArray(records) || records.length === 0) {
             results.innerHTML = '<div class="text-center text-muted py-4">No existen marcaciones para el rango seleccionado.</div>';
             return;
@@ -210,6 +211,11 @@ $csrfToken = $csrfToken ?? get_csrf_token();
             { label: 'Última marcación', value: newestDay[newestDay.length - 1].parsed.time, icon: icons.last }
         ];
         const dashboard = `
+            <header class="attendance-print-heading">
+                <h2>Registro de horas</h2>
+                <p>Colaborador: ${escapeHtml(filters.employer)}</p>
+                <p>Período: ${escapeHtml(filters.startDate)} al ${escapeHtml(filters.endDate)}</p>
+            </header>
             <section class="attendance-indicators" aria-label="Resumen del período">
                 ${indicators.map((indicator) => `
                     <div class="card border-0 shadow-sm attendance-indicator">
@@ -225,6 +231,10 @@ $csrfToken = $csrfToken ?? get_csrf_token();
                 <div>
                     <h3>Línea de tiempo</h3>
                     <p>Tiempo transcurrido entre marcaciones consecutivas.</p>
+                </div>
+                <div class="attendance-export">
+                    <button type="button" class="btn btn-outline-primary" id="attendancePrintBtn">Descargar PDF</button>
+                    <small class="text-muted">Selecciona «Guardar como PDF» al imprimir.</small>
                 </div>
             </div>
         `;
@@ -286,6 +296,7 @@ $csrfToken = $csrfToken ?? get_csrf_token();
         const pin = String(employerSelect.value || '').trim();
         const startDate = String(startDateInput.value || '').trim();
         const endDate = String(endDateInput.value || '').trim();
+        const employer = employerSelect.selectedOptions[0]?.textContent?.trim() || pin;
 
         if (!pin || !startDate || !endDate) {
             await notify('Complete los campos obligatorios.');
@@ -323,13 +334,19 @@ $csrfToken = $csrfToken ?? get_csrf_token();
                 await notify(result.message || 'No fue posible obtener las marcaciones.', 'error');
                 return;
             }
-            renderResults(result.data || []);
+            renderResults(result.data || [], { employer, startDate, endDate });
         } catch (error) {
             await notify('Error de comunicacion al consultar las marcaciones.', 'error');
         } finally {
             searching = false;
             searchBtn.disabled = false;
             searchSpinner.classList.add('d-none');
+        }
+    });
+
+    results.addEventListener('click', (event) => {
+        if (event.target.closest('#attendancePrintBtn')) {
+            window.print();
         }
     });
 

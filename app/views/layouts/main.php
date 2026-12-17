@@ -8,6 +8,8 @@ $authUser = $authUser ?? null;
 $apiHttpCode = $apiHttpCode ?? 200;
 $appJsFile = dirname(__DIR__, 3) . '/public/assets/js/app.js';
 $appJsVersion = is_file($appJsFile) ? (string) filemtime($appJsFile) : (string) time();
+$appCssFile = dirname(__DIR__, 3) . '/public/assets/css/app.css';
+$appCssVersion = is_file($appCssFile) ? (string) filemtime($appCssFile) : (string) time();
 ?>
 <!doctype html>
 <html lang="es">
@@ -146,7 +148,7 @@ $appJsVersion = is_file($appJsFile) ? (string) filemtime($appJsFile) : (string) 
         }
     })();
     </script>
-    <link rel="stylesheet" href="<?= base_url('assets/css/app.css') ?>">
+    <link rel="stylesheet" href="<?= base_url('assets/css/app.css?v=' . urlencode($appCssVersion)) ?>">
 </head>
 <body>
 <div id="globalLoader" class="global-loader d-none">

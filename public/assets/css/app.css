@@ -34,6 +34,25 @@
     margin-bottom: 1rem;
 }
 
+.attendance-results-heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+}
+
+.attendance-print-heading {
+    display: none;
+}
+
+.attendance-export {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+}
+
 .attendance-filter-heading h3,
 .attendance-results-heading h3 {
     font-size: 1rem;
@@ -288,6 +307,124 @@
     .attendance-summary {
         grid-template-columns: 1fr;
     }
+}
+
+@media print {
+        @page {
+            margin: 12mm;
+        }
+
+        body.attendance-report-page {
+            background: #fff !important;
+            color: #282828 !important;
+            print-color-adjust: exact;
+            -webkit-print-color-adjust: exact;
+        }
+
+        .attendance-report-page .sidebar,
+        .attendance-report-page .topbar,
+        .attendance-report-page .content-shell > footer,
+        .attendance-report-page #globalLoader,
+        .attendance-report-page #toastContainer,
+        .attendance-report-page main > :not(#attendanceResults),
+        .attendance-report-page .attendance-export {
+            display: none !important;
+        }
+
+        .attendance-report-page .app-shell,
+        .attendance-report-page .content-shell,
+        .attendance-report-page main,
+        .attendance-report-page .attendance-day {
+            display: block !important;
+            width: 100% !important;
+            min-height: 0 !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            overflow: visible !important;
+        }
+
+        .attendance-report-page .attendance-print-heading {
+            display: block;
+            margin-bottom: 1rem;
+            color: #282828;
+        }
+
+        .attendance-print-heading h2 {
+            font-size: 1.4rem;
+            margin: 0 0 0.5rem;
+        }
+
+        .attendance-print-heading p {
+            font-size: 0.85rem;
+            margin: 0.2rem 0;
+        }
+
+        .attendance-report-page .attendance-indicators {
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+        }
+
+        .attendance-report-page .attendance-indicator,
+        .attendance-report-page .attendance-day {
+            border: 1px solid #dee2e6 !important;
+            background: #fff !important;
+            color: #282828 !important;
+            box-shadow: none !important;
+        }
+
+        .attendance-report-page .attendance-indicator {
+            padding: 0.65rem;
+            gap: 0.5rem;
+        }
+
+        .attendance-report-page .attendance-indicator-value {
+            font-size: 1rem;
+        }
+
+        .attendance-report-page .attendance-day {
+            margin-bottom: 1rem !important;
+        }
+
+        .attendance-report-page .attendance-day-header,
+        .attendance-report-page .attendance-summary {
+            border-color: #e8edf2 !important;
+            break-after: avoid;
+        }
+
+        .attendance-report-page .attendance-summary {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            background: #f8f9fa !important;
+        }
+
+        .attendance-report-page .attendance-indicator-label,
+        .attendance-report-page .attendance-context,
+        .attendance-report-page .attendance-summary span,
+        .attendance-report-page .attendance-meta,
+        .attendance-report-page .attendance-results-heading p {
+            color: #64748b !important;
+        }
+
+        .attendance-report-page .attendance-day-caption,
+        .attendance-report-page .attendance-indicator-icon {
+            color: #d95a05 !important;
+        }
+
+        .attendance-report-page .attendance-day-count,
+        .attendance-report-page .attendance-interval {
+            background: #fff0e6 !important;
+            color: #9a450d !important;
+        }
+
+        .attendance-report-page .attendance-marker {
+            background: #f86806 !important;
+        }
+
+        .attendance-report-page .attendance-timeline-item {
+            break-inside: avoid;
+        }
+
+        .attendance-report-page .attendance-timeline-item:not(:last-child)::before {
+            background: #f4c9ad !important;
+        }
 }
 
 :root[data-theme='flat'] {

@@ -49,7 +49,7 @@ Editar `config/constants.php`:
 - Refresh transparente token: `GET /api/User/RefreshToken`
 - Listado de usuarios: `GET /api/User/GetAllUsers`
 - Crear usuario: `POST /api/User/CreateUser`
-- Actualizar usuario: `PUT /api/User/UpdateUser`
+- Actualizar usuario: `POST /api/User/UpdateUser`
 
 ## Seguridad implementada
 
